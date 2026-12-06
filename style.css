@@ -28,7 +28,7 @@
 }
 
 * { box-sizing: border-box; }
-html { min-height: 100%; background: var(--canvas); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { min-height: 100%; background: var(--canvas); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; touch-action: pan-x pan-y; }
 body { min-height: 100vh; margin: 0; background: radial-gradient(circle at 78% -10%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 34rem), var(--canvas); color: var(--text); line-height: 1.5; }
 button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
@@ -236,6 +236,11 @@ body[data-theme="slate"] { --nav: #1e293b; --nav-2: #334155; --accent: #475569; 
   .sidebar { height: 62px; }
   .nav-link { font-size: .66rem; }
   table { font-size: .82rem; }
+}
+
+/* Keep form controls at 16px on touch devices so iOS never auto-zooms on focus. */
+@media (pointer: coarse) {
+  input, select, textarea, .editor-panel textarea { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }

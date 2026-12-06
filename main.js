@@ -50,6 +50,19 @@ function bindShell() {
   window.addEventListener('online', updateConnectionStatus);
   window.addEventListener('offline', updateConnectionStatus);
   updateConnectionStatus();
+  preventZoomGestures();
+}
+
+// Lock the mobile UI at 1x: iOS Safari ignores user-scalable=no, so block its
+// proprietary pinch gesture events and multi-touch moves directly.
+function preventZoomGestures() {
+  const block = event => event.preventDefault();
+  for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
+    document.addEventListener(type, block, { passive: false });
+  }
+  document.addEventListener('touchmove', event => {
+    if (event.touches.length > 1) event.preventDefault();
+  }, { passive: false });
 }
 
 function updateConnectionStatus() {
